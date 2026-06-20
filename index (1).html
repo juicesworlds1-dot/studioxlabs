@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio X Labs — Creative Learning Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== ANIMATED BACKGROUND ===== -->
+<div class="bg-layer">
+  <div class="grid-floor"></div>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+<!-- ===== AUTH SCREENS ===== -->
+<div class="auth-modal" id="authModal">
+  <!-- Login Screen -->
+  <div class="auth-screen" id="loginScreen">
+    <div class="auth-container">
+      <div class="auth-logo">
+        <svg viewBox="0 0 40 40" class="logo-svg">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" class="logo-hex"/>
+          <polygon points="20,10 28,14.5 28,25.5 20,30 12,25.5 12,14.5" class="logo-hex-inner"/>
+          <circle cx="20" cy="20" r="3.4" class="logo-core"/>
+        </svg>
+      </div>
+      <h1>STUDIO X LABS</h1>
+      <p>Creative Learning Platform</p>
+      
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="loginUsername" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPassword" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <p class="auth-switch">
+        New here? <button id="switchToSignup" class="text-btn">Create account</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sign Up Screen -->
+  <div class="auth-screen" id="signupScreen" hidden>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <svg viewBox="0 0 40 40" class="logo-svg">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" class="logo-hex"/>
+          <polygon points="20,10 28,14.5 28,25.5 20,30 12,25.5 12,14.5" class="logo-hex-inner"/>
+          <circle cx="20" cy="20" r="3.4" class="logo-core"/>
+        </svg>
+      </div>
+      <h1>CREATE ACCOUNT</h1>
+      <p>Join the Studio X Community</p>
+      
+      <form id="signupForm" class="auth-form">
+        <div class="form-group">
+          <label>Display Name</label>
+          <input type="text" id="signupName" required />
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="signupUsername" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signupPassword" required />
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <input type="password" id="signupPasswordConfirm" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <button id="switchToLogin" class="text-btn">Sign in</button>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div class="app-shell" id="appShell" hidden>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40" class="logo-svg">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" class="logo-hex"/>
+            <polygon points="20,10 28,14.5 28,25.5 20,30 12,25.5 12,14.5" class="logo-hex-inner"/>
+            <circle cx="20" cy="20" r="3.4" class="logo-core"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">STUDIO X</span>
+          <span class="logo-sub">LABS</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-item active" data-panel="dashboard">
+        <span class="nav-icon" data-icon="dashboard"></span>
+        <span class="nav-label">Dashboard</span>
+      </button>
+      <button class="nav-item" data-panel="courses">
+        <span class="nav-icon" data-icon="courses"></span>
+        <span class="nav-label">Courses</span>
+      </button>
+      <button class="nav-item" data-panel="leaderboard">
+        <span class="nav-icon" data-icon="analytics"></span>
+        <span class="nav-label">Leaderboard</span>
+      </button>
+      <button class="nav-item" data-panel="ai-tutor">
+        <span class="nav-icon" data-icon="chat"></span>
+        <span class="nav-label">AI Tutor</span>
+      </button>
+      <button class="nav-item" data-panel="photo-editor">
+        <span class="nav-icon" data-icon="photo"></span>
+        <span class="nav-label">Photo Edit</span>
+      </button>
+      <button class="nav-item" data-panel="video-editor">
+        <span class="nav-icon" data-icon="video"></span>
+        <span class="nav-label">Video Edit</span>
+      </button>
+      <button class="nav-item" data-panel="projects">
+        <span class="nav-icon" data-icon="projects"></span>
+        <span class="nav-label">Projects</span>
+      </button>
+      <button class="nav-item" data-panel="profile">
+        <span class="nav-icon" data-icon="user"></span>
+        <span class="nav-label">Profile</span>
+      </button>
+      <button class="nav-item" data-panel="settings">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar" id="sidebarAvatar">
+          <span class="avatar-pulse"></span>
+          <span id="avatarInitials">GX</span>
+        </div>
+        <div class="user-meta">
+          <span class="user-name" id="sidebarUsername">Guest</span>
+          <span class="user-status"><i class="status-dot"></i> Online</span>
+        </div>
+      </div>
+      <button class="btn btn-ghost small" id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- ===== MAIN AREA ===== -->
+  <main class="main-area" id="mainArea">
+
+    <div class="topbar">
+      <button class="icon-btn mobile-only" id="openSidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-pill">
+        <i class="status-dot"></i>
+        <span id="systemStatus">NEURAL CORE ONLINE</span>
+      </div>
+      <div class="topbar-clock" id="clock">00:00:00</div>
+    </div>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section class="panel" id="dashboardPanel">
+      <div class="section-head">
+        <h1 id="welcomeMsg">Welcome back</h1>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="glass stat-card">
+          <span class="stat-label">Total XP</span>
+          <span class="stat-value" id="dashXP">0</span>
+          <div class="stat-bar"><div class="stat-bar-fill" id="dashXPBar" style="width:0%"></div></div>
+        </div>
+        <div class="glass stat-card">
+          <span class="stat-label">Courses Enrolled</span>
+          <span class="stat-value" id="dashCourses">0</span>
+        </div>
+        <div class="glass stat-card">
+          <span class="stat-label">Lessons Completed</span>
+          <span class="stat-value" id="dashLessons">0</span>
+        </div>
+        <div class="glass stat-card">
+          <span class="stat-label">Overall Progress</span>
+          <span class="stat-value" id="dashProgress">0%</span>
+          <div class="stat-bar"><div class="stat-bar-fill" id="dashProgressBar" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Active Courses</h2>
+      </div>
+      <div class="course-list" id="activeCoursesList"></div>
+
+      <div class="section-head">
+        <h2>Learning Analytics</h2>
+      </div>
+      <canvas id="analyticsChart" style="max-width:100%; max-height:300px;"></canvas>
+
+      <div class="section-head">
+        <h2>Recent Activity</h2>
+      </div>
+      <div class="activity-log" id="activityLog"></div>
+    </section>
+
+    <!-- ---------- COURSES ---------- -->
+    <section class="panel" id="coursesPanel" hidden>
+      <div class="section-head">
+        <h1>Available Courses</h1>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+
+      <!-- Course Detail Modal -->
+      <div class="modal" id="courseModal" hidden>
+        <div class="modal-content">
+          <button class="modal-close" id="closeCourseModal">✕</button>
+          <div id="courseDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- LEADERBOARD ---------- -->
+    <section class="panel" id="leaderboardPanel" hidden>
+      <div class="section-head">
+        <h1>Global Leaderboard</h1>
+      </div>
+      <div class="leaderboard-container">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Student</th>
+              <th>XP</th>
+              <th>Courses</th>
+              <th>Badges</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- AI TUTOR ---------- -->
+    <section class="panel chat-section" id="aiTutorPanel" hidden>
+      <div class="chat-header glass">
+        <div class="chat-header-left">
+          <div class="ai-avatar"><span></span></div>
+          <div>
+            <h2>AI Tutor</h2>
+            <span class="chat-status"><i class="status-dot"></i> Active & Listening</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="clearTutorChat" title="Clear conversation">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-window glass" id="tutorChat"></div>
+
+      <div class="typing-indicator" id="tutorTyping" hidden>
+        <div class="ai-avatar small"><span></span></div>
+        <div class="typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <button class="mic-btn" id="tutorMic" title="Voice input">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4M8 23h8"/></svg>
+        </button>
+
+        <div class="input-glow-wrap">
+          <input
+            type="text"
+            id="tutorInput"
+            class="user-input"
+            placeholder="Ask your tutor anything…"
+            autocomplete="off"
+          />
+        </div>
+
+        <button class="send-btn" id="tutorSend" title="Send message">
+          <svg viewBox="0 0 100 100" class="hex-bg">
+            <polygon points="50,3 93,26 93,74 50,97 7,74 7,26"/>
+          </svg>
+          <svg viewBox="0 0 24 24" class="send-icon"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------- PHOTO EDITOR ---------- -->
+    <section class="panel" id="photoEditorPanel" hidden>
+      <div class="section-head">
+        <h1>Photo Editor</h1>
+      </div>
+      
+      <div class="editor-container">
+        <div class="editor-canvas">
+          <canvas id="photoCanvas" width="600" height="400"></canvas>
+          <div id="photoPlaceholder" class="placeholder">
+            <p>Upload an image to begin editing</p>
+            <label class="btn btn-primary">
+              Choose Image
+              <input type="file" id="photoUpload" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="editor-controls glass">
+          <div class="control-group">
+            <label>Brightness</label>
+            <input type="range" id="photoBrightness" min="-100" max="100" value="0" />
+            <span id="brightnessVal">0</span>
+          </div>
+          <div class="control-group">
+            <label>Contrast</label>
+            <input type="range" id="photoContrast" min="-100" max="100" value="0" />
+            <span id="contrastVal">0</span>
+          </div>
+          <div class="control-group">
+            <label>Saturation</label>
+            <input type="range" id="photoSaturation" min="-100" max="100" value="0" />
+            <span id="saturationVal">0</span>
+          </div>
+
+          <div class="filter-buttons">
+            <button class="btn btn-ghost small" data-filter="grayscale">Grayscale</button>
+            <button class="btn btn-ghost small" data-filter="sepia">Sepia</button>
+            <button class="btn btn-ghost small" data-filter="blur">Blur</button>
+            <button class="btn btn-ghost small" data-filter="reset">Reset</button>
+          </div>
+
+          <button class="btn btn-primary" id="photoExport">Export Image</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- VIDEO EDITOR ---------- -->
+    <section class="panel" id="videoEditorPanel" hidden>
+      <div class="section-head">
+        <h1>Video Timeline Editor</h1>
+      </div>
+
+      <div class="video-editor-container">
+        <div class="video-preview">
+          <video id="videoPreview" controls>
+            <source src="" type="video/mp4">
+          </video>
+          <div id="videoPlaceholder" class="placeholder">
+            <p>Upload a video to edit</p>
+            <label class="btn btn-primary">
+              Choose Video
+              <input type="file" id="videoUpload" accept="video/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="timeline-controls glass">
+          <div class="control-group">
+            <label>Trim Start (seconds)</label>
+            <input type="number" id="videoTrimStart" min="0" value="0" />
+          </div>
+          <div class="control-group">
+            <label>Trim End (seconds)</label>
+            <input type="number" id="videoTrimEnd" min="0" value="0" />
+          </div>
+
+          <div class="transition-select">
+            <label>Add Transition</label>
+            <select id="transitionType">
+              <option value="none">None</option>
+              <option value="fade">Fade</option>
+              <option value="slide">Slide</option>
+              <option value="dissolve">Dissolve</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" id="videoApplyChanges">Apply Changes</button>
+          <button class="btn btn-ghost" id="videoExport">Export Video</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PROJECTS ---------- -->
+    <section class="panel" id="projectsPanel" hidden>
+      <div class="section-head">
+        <h1>My Projects</h1>
+        <button class="btn btn-primary small" id="newProjectBtn">+ New Project</button>
+      </div>
+
+      <div class="projects-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Project Name</th>
+              <th>Type</th>
+              <th>Created</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projectsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---------- PROFILE ---------- -->
+    <section class="panel" id="profilePanel" hidden>
+      <div class="section-head">
+        <h1>My Profile</h1>
+      </div>
+
+      <div class="profile-container">
+        <div class="profile-header glass">
+          <div class="profile-avatar-large" id="profileAvatarLarge">
+            <span id="profileAvatarInitials">GX</span>
+          </div>
+          <div class="profile-info">
+            <h2 id="profileDisplayName">Display Name</h2>
+            <p id="profileUsername">@username</p>
+            <p id="profileBio" class="profile-bio">No bio yet</p>
+            <p class="profile-meta">
+              <strong>Student ID:</strong> <code id="profileStudentID">STU-000000</code>
+            </p>
+          </div>
+          <button class="btn btn-primary" id="editProfileBtn">Edit Profile</button>
+        </div>
+
+        <div class="profile-stats">
+          <div class="glass stat-box">
+            <span class="stat-label">Total XP</span>
+            <span class="stat-value" id="profileXP">0</span>
+          </div>
+          <div class="glass stat-box">
+            <span class="stat-label">Badges Earned</span>
+            <span class="stat-value" id="profileBadges">0</span>
+          </div>
+          <div class="glass stat-box">
+            <span class="stat-label">Courses Completed</span>
+            <span class="stat-value" id="profileCoursesCompleted">0</span>
+          </div>
+          <div class="glass stat-box">
+            <span class="stat-label">Study Hours</span>
+            <span class="stat-value" id="profileStudyHours">0h</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Achievements</h3>
+        </div>
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+
+      <!-- Edit Profile Modal -->
+      <div class="modal" id="editProfileModal" hidden>
+        <div class="modal-content">
+          <button class="modal-close" id="closeEditProfile">✕</button>
+          <h2>Edit Profile</h2>
+          <form id="editProfileForm" class="auth-form">
+            <div class="form-group">
+              <label>Avatar Upload</label>
+              <input type="file" id="avatarUpload" accept="image/*" />
+            </div>
+            <div class="form-group">
+              <label>Display Name</label>
+              <input type="text" id="editName" required />
+            </div>
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea id="editBio" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="panel" id="settingsPanel" hidden>
+      <div class="section-head">
+        <h1>Settings</h1>
+      </div>
+
+      <div class="settings-container">
+        <div class="glass settings-group">
+          <h3>Appearance</h3>
+          <div class="setting-item">
+            <label>Dark Mode</label>
+            <input type="checkbox" id="darkModeToggle" class="toggle-switch" checked />
+          </div>
+          <div class="setting-item">
+            <label>Theme</label>
+            <select id="themeSelect">
+              <option value="violet">Violet (Default)</option>
+              <option value="cyan">Cyan</option>
+              <option value="pink">Pink</option>
+              <option value="green">Green</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass settings-group">
+          <h3>Preferences</h3>
+          <div class="setting-item">
+            <label>Enable Animations</label>
+            <input type="checkbox" id="animationsToggle" class="toggle-switch" checked />
+          </div>
+          <div class="setting-item">
+            <label>Sound Effects</label>
+            <input type="checkbox" id="soundToggle" class="toggle-switch" checked />
+          </div>
+          <div class="setting-item">
+            <label>Voice Output</label>
+            <input type="checkbox" id="voiceToggle" class="toggle-switch" checked />
+          </div>
+          <div class="setting-item">
+            <label>Language</label>
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="glass settings-group danger">
+          <h3>Account</h3>
+          <p>Delete all local data and reset application</p>
+          <button class="btn btn-ghost danger" id="resetAppBtn">Reset Application</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
